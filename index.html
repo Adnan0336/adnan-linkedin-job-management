@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adnan Linkedin and Job Management</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .toast-enter { animation: slideUp 0.2s ease-out forwards; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      #print-sheet { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Sidebar -->
+  <aside class="no-print w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex-shrink-0 flex flex-col justify-between">
+    <div>
+      <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">AL</div>
+          <div>
+            <div class="font-bold text-slate-900 leading-tight tracking-tight text-sm">Adnan Linkedin and Job Management</div>
+            <div class="text-[11px] text-slate-500">Personal workspace</div>
+          </div>
+        </div>
+        <span id="sidebar-li-pill" class="px-2 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-full">Preview</span>
+      </div>
+
+      <div class="px-3 pt-4 pb-1 hidden lg:block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Workspace</div>
+      <nav class="p-2 lg:px-3 lg:py-1 flex lg:flex-col gap-1 overflow-x-auto" aria-label="Primary Navigation">
+        <button data-tab="overview" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Overview</span>
+        </button>
+        <button data-tab="linkedin" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+          <span>LinkedIn account</span>
+          <span id="nav-draft-count" class="ml-auto text-xs px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+        </button>
+        <button data-tab="jobs" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>Job pipeline</span>
+          <span id="nav-job-count" class="ml-auto text-xs px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+        </button>
+        <button data-tab="resumes" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Resume library</span>
+          <span id="nav-resume-count" class="ml-auto text-xs px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+        </button>
+        <button data-tab="tailor" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Resume tailor</span>
+        </button>
+        <button data-tab="queue" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span>Review queue</span>
+          <span id="nav-queue-count" class="ml-auto text-xs px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0</span>
+        </button>
+        <button data-tab="activity" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>Activity</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="hidden lg:block p-4 border-t border-slate-100 space-y-3">
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-1">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+          You stay in control
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Posts and job applications are always queued for your review before anything is shared or submitted.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-[11px]">
+        <button id="btn-export-all" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium">Backup JSON</button>
+        <button id="btn-reset-all" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-500">Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+    <!-- Top Connection Strip -->
+    <div class="no-print mb-6 px-4 py-2.5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-slate-600">
+        <span id="top-status-dot" class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0"></span>
+        <span id="top-status-text">Local browser workspace — changes persist on this device. Connect LinkedIn OAuth when deploying to Vercel.</span>
+      </div>
+      <button id="btn-top-li" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 hover:bg-slate-50 font-medium text-slate-800 whitespace-nowrap self-start sm:self-auto">
+        <span>LinkedIn setup</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <!-- VIEW: Overview -->
+    <section id="view-overview" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Your career hub</h1>
+          <p class="text-sm text-slate-500 mt-1">Manage your resume, tailor applications to real roles, and review LinkedIn drafts in one place.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-goto="resumes" data-open-add="true" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white">
+            <i data-lucide="upload" class="w-4 h-4"></i> Upload old CV
+          </button>
+          <button data-goto="resumes" data-create-new="true" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-800">
+            <i data-lucide="file-plus-2" class="w-4 h-4"></i> Create new CV
+          </button>
+          <button data-goto="tailor" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Tailor for a job
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-medium text-slate-500">Resumes saved</div>
+          <div id="kpi-resumes" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Base & tailored copies</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-medium text-slate-500">Jobs tracked</div>
+          <div id="kpi-jobs" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Sample + custom roles</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-medium text-slate-500">Ready to apply</div>
+          <div id="kpi-queue" class="text-2xl font-bold text-indigo-600 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">In review queue</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-medium text-slate-500">LinkedIn drafts</div>
+          <div id="kpi-drafts" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Awaiting your approval</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-slate-900 text-sm">Top job matches for your default resume</h2>
+            <button data-goto="jobs" class="text-xs font-medium text-indigo-600 hover:text-indigo-700">View pipeline →</button>
+          </div>
+          <div id="overview-jobs" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-slate-900 text-sm">Recent activity</h2>
+            <button data-goto="activity" class="text-xs font-medium text-slate-500 hover:text-slate-800">See all</button>
+          </div>
+          <div id="overview-activity" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: LinkedIn Account & Studio -->
+    <section id="view-linkedin" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">LinkedIn account & studio</h1>
+          <p class="text-sm text-slate-500 mt-1">Draft posts, track your checklist, and configure your LinkedIn profile link & OAuth setup.</p>
+        </div>
+        <span id="li-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Not connected (OAuth required for live sync)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Post Studio -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-slate-900 text-sm">LinkedIn post drafts</h2>
+              <button id="btn-new-draft" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Write a post
+              </button>
+            </div>
+            <div id="drafts-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Right: Connection & Profile URL -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <h2 class="font-semibold text-slate-900 text-sm">Save your LinkedIn profile URL</h2>
+            <p class="text-xs text-slate-500">Attach your real profile URL to your default resume and tailored exports.</p>
+            <input id="li-profile-url" type="url" placeholder="https://www.linkedin.com/in/your-handle" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-save-li-url" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">Save URL</button>
+              <button id="btn-apply-li-resume" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium">Add to default CV</button>
+              <a id="li-open-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-medium">Open profile</a>
+            </div>
+            <div id="li-url-saved" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-xs text-slate-600">
+            <h2 class="font-semibold text-slate-900 text-sm">Production OAuth 2.0 checklist</h2>
+            <p class="leading-relaxed">To connect LinkedIn live when hosting this app on Vercel, configure these official products on your backend:</p>
+            <ul class="space-y-2 pt-1">
+              <li class="flex items-start gap-2"><input type="checkbox" class="mt-0.5 rounded border-slate-300" /><span>Create an app in the LinkedIn Developer Portal</span></li>
+              <li class="flex items-start gap-2"><input type="checkbox" class="mt-0.5 rounded border-slate-300" /><span>Enable <strong>Sign In with LinkedIn using OpenID Connect</strong></span></li>
+              <li class="flex items-start gap-2"><input type="checkbox" class="mt-0.5 rounded border-slate-300" /><span>Enable <strong>Share on LinkedIn</strong> (<code>w_member_social</code>)</span></li>
+              <li class="flex items-start gap-2"><input type="checkbox" class="mt-0.5 rounded border-slate-300" /><span>Store <code>LINKEDIN_CLIENT_ID</code> &amp; <code>LINKEDIN_CLIENT_SECRET</code> in Vercel env vars</span></li>
+            </ul>
+            <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100">Official LinkedIn APIs do not permit automated job applications or unrestricted job scraping.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Job Pipeline -->
+    <section id="view-jobs" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Job pipeline</h1>
+          <p class="text-sm text-slate-500 mt-1">Search sample listings or add any real job posting you find to score and tailor your resume against it.</p>
+        </div>
+        <button id="btn-open-add-job" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add job posting
+        </button>
+      </div>
+
+      <!-- LinkedIn Job Finder Card -->
+      <div class="bg-white rounded-2xl border border-indigo-200/80 p-5 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center flex-shrink-0">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-semibold text-sm text-slate-900">Find jobs on LinkedIn</h2>
+              <p class="text-[11px] text-slate-500">Build a filtered LinkedIn Jobs search link, open it directly, then paste any role below to score &amp; tailor your CV.</p>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full self-start sm:self-auto">Live search link</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Job title or keywords</label>
+            <input id="li-job-keywords" type="text" value="Cybersecurity" placeholder="e.g. SOC Analyst, Cybersecurity, Pentester" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Location</label>
+            <input id="li-job-location" type="text" value="Karachi" placeholder="e.g. Karachi, Remote, Dubai" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Work mode</label>
+            <select id="li-job-wt" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+              <option value="">Any mode</option>
+              <option value="2">Remote</option>
+              <option value="3">Hybrid</option>
+              <option value="1">On-site</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Date posted</label>
+            <select id="li-job-tpr" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+              <option value="">Any time</option>
+              <option value="r86400">Past 24 hours</option>
+              <option value="r604800" selected>Past week</option>
+              <option value="r2592000">Past month</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input id="li-job-easy" type="checkbox" checked class="rounded border-slate-300" />
+            <span>Easy Apply only</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-li-copy-url" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy link
+            </button>
+            <a id="btn-li-open-search" href="https://www.linkedin.com/jobs/search/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Search on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+          <input id="job-search" type="text" placeholder="Search saved roles, companies, or skills..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
+        </div>
+        <select id="job-mode-filter" class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+          <option value="all">All locations</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+        <select id="job-match-filter" class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+          <option value="0">Any match %</option>
+          <option value="40">40%+ match</option>
+          <option value="60">60%+ match</option>
+          <option value="75">75%+ match</option>
+        </select>
+      </div>
+
+      <div id="jobs-list" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW: Resume Library -->
+    <section id="view-resumes" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Resume library</h1>
+          <p class="text-sm text-slate-500 mt-1">Keep your base resumes and every role-tailored version organized in one place.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-add-my-resume" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white">
+            <i data-lucide="upload" class="w-4 h-4"></i> Upload old CV
+          </button>
+          <button id="btn-new-blank-resume" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white">
+            <i data-lucide="plus" class="w-4 h-4"></i> Create new CV
+          </button>
+        </div>
+      </div>
+
+      <div id="resume-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Inline Editor -->
+      <div id="resume-editor-card" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">Editing Resume</span>
+            <h2 id="editor-heading" class="text-lg font-bold text-slate-900">Resume</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-print-resume" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
+            <button id="btn-copy-resume" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy text</button>
+            <button id="btn-close-editor" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs text-slate-500">Close</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Resume label</label><input id="ed-name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Target role</label><input id="ed-role" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Full name</label><input id="ed-fullname" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-medium text-slate-600 mb-1">Contact line</label><input id="ed-contact" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        </div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Summary</label><textarea id="ed-summary" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Skills (comma-separated)</label><input id="ed-skills" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Experience bullets (one per line)</label><textarea id="ed-bullets" rows="5" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-mono text-[13px]"></textarea></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Education</label><input id="ed-education" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        <div class="flex justify-end pt-2 border-t border-slate-100">
+          <button id="btn-save-resume" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium">Save changes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Resume Tailor -->
+    <section id="view-tailor" class="hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Resume tailor</h1>
+        <p class="text-sm text-slate-500 mt-1">Match a base resume against any job description, fill keyword gaps honestly, and save straight to your review queue.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">1. Base resume</label>
+            <select id="tailor-resume-select" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">2. Load job from pipeline</label>
+            <select id="tailor-job-select" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Role title</label><input id="tailor-role" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+            <div><label class="block text-xs font-medium text-slate-600 mb-1">Company</label><input id="tailor-company" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">3. Job description</label>
+            <textarea id="tailor-jd" rows="8" placeholder="Paste the job description here..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea>
+          </div>
+          <button id="btn-run-tailor" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Analyze match & tailor
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Keyword match score</div>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="tailor-score" class="text-3xl font-bold text-slate-900">--%</span>
+                <span id="tailor-score-label" class="text-xs text-slate-500">Run analysis to score</span>
+              </div>
+            </div>
+            <div class="w-full sm:w-44 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="tailor-score-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="text-xs font-semibold text-emerald-700 mb-2">Matched keywords</div>
+              <div id="tailor-matched" class="flex flex-wrap gap-1.5 text-xs text-slate-400">Run analysis first</div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-amber-700 mb-2">Missing keywords (click to add)</div>
+              <div id="tailor-missing" class="flex flex-wrap gap-1.5 text-xs text-slate-400">Run analysis first</div>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Tailored summary</label><textarea id="tailor-out-summary" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Tailored skills</label><input id="tailor-out-skills" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Tailored experience bullets</label><textarea id="tailor-out-bullets" rows="5" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-mono text-[13px]"></textarea></div>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-slate-100">
+            <button id="btn-save-and-queue" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-700">Save & add to queue</button>
+            <button id="btn-save-tailored" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white">Save tailored resume</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Review Queue -->
+    <section id="view-queue" class="hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Review queue</h1>
+        <p class="text-sm text-slate-500 mt-1">Assisted-apply checklist: verify each tailored resume, open the job link, apply manually, and mark Submitted.</p>
+      </div>
+      <div id="queue-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW: Activity -->
+    <section id="view-activity" class="hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Activity</h1>
+        <p class="text-sm text-slate-500 mt-1">A running log of resumes added, tailored versions saved, LinkedIn drafts approved, and application updates.</p>
+      </div>
+      <div id="activity-list" class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Add My Resume -->
+  <div id="modal-add-resume" class="no-print hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Upload old CV / Add existing resume</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Paste text for automatic parsing or attach a `.pdf`, `.docx`, `.txt`, `.md`, or `.json` file.</p>
+        </div>
+        <button data-close-modal="modal-add-resume" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Resume label</label><input id="add-res-name" type="text" placeholder="e.g. Main Resume 2026" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Target role</label><input id="add-res-role" type="text" placeholder="e.g. Software Engineer" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Paste resume text (recommended for keyword matching)</label>
+        <textarea id="add-res-text" rows="8" placeholder="Line 1: Your Name&#10;Line 2: email · location · linkedin&#10;Summary...&#10;Skills: React, TypeScript, SQL...&#10;- Built..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-mono text-[12px]"></textarea>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <label class="cursor-pointer inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-900">
+          <i data-lucide="paperclip" class="w-4 h-4"></i>
+          <span id="add-res-file-label">Attach file (.pdf / .docx / .txt / .md)</span>
+          <input id="add-res-file" type="file" accept=".pdf,.docx,.txt,.md,.json" class="hidden" />
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-xs text-slate-600"><input id="add-res-default" type="checkbox" checked class="rounded border-slate-300" /> Set as default</label>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button data-close-modal="modal-add-resume" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600">Cancel</button>
+        <button id="btn-submit-add-resume" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-medium text-white">Save my resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Job -->
+  <div id="modal-add-job" class="no-print hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Add a job posting</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Save a real role from LinkedIn, Greenhouse, Lever, or a company careers page.</p>
+        </div>
+        <button data-close-modal="modal-add-job" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Job title</label><input id="new-job-title" type="text" placeholder="Product Engineer" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Company</label><input id="new-job-company" type="text" placeholder="Acme Corp" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Work mode</label>
+          <select id="new-job-mode" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white"><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+        </div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Apply URL (optional)</label><input id="new-job-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+      </div>
+      <div><label class="block text-xs font-medium text-slate-600 mb-1">Job description</label><textarea id="new-job-jd" rows="5" placeholder="Paste the full job description..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea></div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button data-close-modal="modal-add-job" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600">Cancel</button>
+        <button id="btn-submit-add-job" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-medium text-white">Add job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: New LinkedIn Draft -->
+  <div id="modal-add-draft" class="no-print hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-lg font-bold text-slate-900">Write a LinkedIn draft</h2>
+        <button data-close-modal="modal-add-draft" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div><label class="block text-xs font-medium text-slate-600 mb-1">Draft title</label><input id="new-draft-title" type="text" placeholder="What I learned building my job workspace" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" /></div>
+      <div><label class="block text-xs font-medium text-slate-600 mb-1">Post body</label><textarea id="new-draft-body" rows="6" placeholder="Share a genuine takeaway..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea></div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button data-close-modal="modal-add-draft" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600">Cancel</button>
+        <button id="btn-submit-add-draft" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-medium text-white">Save draft</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-sheet" class="hidden bg-white max-w-3xl mx-auto p-10 text-slate-900"></div>
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    const STORAGE_KEY = 'adnan_cyber_app_v2';
+
+    const DEFAULT_STATE = {
+      linkedinUrl: 'https://www.linkedin.com/in/adnan-aun-ali-ba74952b0',
+      resumes: [
+        {
+          id: 'res_sample_cyber',
+          name: 'Base — Cybersecurity (Editable Template)',
+          role: 'Cybersecurity Analyst / SOC Analyst',
+          fullname: 'Adnan Aun Ali',
+          contact: 'you@example.com · Karachi · linkedin.com/in/adnan-aun-ali-ba74952b0',
+          summary: 'Cybersecurity-focused professional interested in defensive security, monitoring, vulnerability assessment, and incident response. Replace this template with your real projects, labs, and certifications.',
+          skills: 'Network Security, SIEM, Splunk, Incident Response, Vulnerability Assessment, Wireshark, Linux, Firewalls, TCP/IP, OWASP, NIST, Python, IAM',
+          bullets: [
+            'Replace with your real experience or home-lab projects (e.g., Splunk/Wireshark traffic analysis, vulnerability scanning, or CTF write-ups).',
+            'Document tools you have hands-on practice with (e.g., Nmap, Burp Suite, Linux CLI, SIEM dashboards).',
+            'Add any completed coursework or certifications (e.g., CompTIA Security+, Google Cybersecurity, eJPT).'
+          ],
+          education: 'Your Degree / Certifications — Update in Editor',
+          updatedAt: 'Today',
+          isDefault: true,
+          tag: 'Base'
+        }
+      ],
+      jobs: [
+        {
+          id: 'job_soc_1',
+          title: 'SOC Analyst (Tier 1)',
+          company: 'Sample Security Role',
+          mode: 'Remote',
+          source: 'Sample',
+          url: '',
+          jd: 'Monitor security alerts using SIEM (Splunk or QRadar), perform triage and incident response, analyze network traffic with Wireshark, inspect firewall logs, and escalate confirmed threats. Skills: SIEM, Incident Response, Network Security, Linux, TCP/IP, Threat Hunting, NIST.'
+        },
+        {
+          id: 'job_cyber_2',
+          title: 'Cybersecurity Analyst',
+          company: 'Sample Security Role',
+          mode: 'Hybrid',
+          source: 'Sample',
+          url: '',
+          jd: 'Conduct vulnerability assessment and vulnerability management, enforce IAM and Zero Trust controls, review cloud security posture, and align policies with ISO 27001 and NIST. Skills: Vulnerability Assessment, IAM, Zero Trust, Cloud Security, ISO 27001, NIST, Python, Risk Assessment.'
+        },
+        {
+          id: 'job_pentest_3',
+          title: 'Junior Penetration Tester',
+          company: 'Sample Security Role',
+          mode: 'Remote',
+          source: 'Sample',
+          url: '',
+          jd: 'Assist with web application penetration testing, OWASP Top 10 checks, Nmap reconnaissance, Burp Suite testing, and clear remediation reporting. Skills: Penetration Testing, OWASP, Burp Suite, Nmap, Linux, Python, Network Security, Vulnerability Assessment.'
+        }
+      ],
+      drafts: [
+        {
+          id: 'dr_cyber_1',
+          title: 'What I focus on in Cybersecurity',
+          body: 'Alert triage is only half the story in security.\n\nClear documentation, understanding normal baseline traffic, and knowing which findings actually matter make teams faster and calmer during incidents.\n\n#Cybersecurity #SOC #InfoSec #BlueTeam',
+          status: 'Needs review',
+          createdAt: 'Sample draft'
+        },
+        {
+          id: 'dr_cyber_2',
+          title: 'Building hands-on security fundamentals',
+          body: 'Consistent lab practice beats passively reading checklists.\n\nWhether it is inspecting packet captures in Wireshark, tuning a SIEM query, or hardening a Linux box, small daily reps build real instincts.\n\n#Cybersecurity #LearningInPublic #NetworkSecurity',
+          status: 'Needs review',
+          createdAt: 'Sample draft'
+        }
+      ],
+      queue: [],
+      activity: [
+        { id: 'act_1', text: 'Workspace configured for Cybersecurity roles, keyword scoring, and LinkedIn drafts.', time: 'Just now' }
+      ]
+    };
+
+    const KEYWORDS_BANK = [
+      'network security','incident response','vulnerability assessment','vulnerability management',
+      'penetration testing','threat hunting','cloud security','risk assessment','zero trust',
+      'iso 27001','owasp','burp suite','soc','siem','splunk','qradar','wireshark','nmap',
+      'firewalls','firewall','tcp/ip','linux','python','iam','nist','edr','ids','ips',
+      'malware analysis','active directory','dfir','grc','devsecops','appsec','sql','git'
+    ];
+
+    let state = loadState();
+    let activeTab = 'overview';
+    let editingResumeId = null;
+    let attachedFileName = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.resumes)) {
+            if (!parsed.linkedinUrl) parsed.linkedinUrl = DEFAULT_STATE.linkedinUrl;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function logActivity(text) {
+      state.activity.unshift({ id: 'act_' + Date.now(), text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      state.activity = state.activity.slice(0, 30);
+    }
+
+    function toast(msg, kind = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = kind === 'success' ? 'bg-slate-900 text-white border-slate-800'
+        : kind === 'warn' ? 'bg-amber-50 text-amber-900 border-amber-200'
+        : 'bg-white text-slate-800 border-slate-200';
+      el.className = `toast-enter px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function scoreMatch(resume, jd) {
+      if (!resume || !jd) return { score: 0, matched: [], missing: [] };
+      const jdLow = jd.toLowerCase();
+      const resLow = [resume.role, resume.summary, resume.skills, ...(resume.bullets || [])].join(' ').toLowerCase();
+      const targetKeys = KEYWORDS_BANK.filter(k => jdLow.includes(k));
+      if (!targetKeys.length) return { score: 0, matched: [], missing: [] };
+      const matched = targetKeys.filter(k => resLow.includes(k));
+      const missing = targetKeys.filter(k => !resLow.includes(k));
+      return { score: Math.round((matched.length / targetKeys.length) * 100), matched, missing };
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['overview','linkedin','jobs','resumes','tailor','queue','activity'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `nav-btn flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+          active ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        }`;
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      const defResume = state.resumes.find(r => r.isDefault) || state.resumes[0];
+      const pendingDrafts = state.drafts.filter(d => d.status === 'Needs review').length;
+
+      document.getElementById('nav-draft-count').textContent = pendingDrafts;
+      document.getElementById('nav-job-count').textContent = state.jobs.length;
+      document.getElementById('nav-resume-count').textContent = state.resumes.length;
+      document.getElementById('nav-queue-count').textContent = state.queue.length;
+
+      document.getElementById('kpi-resumes').textContent = state.resumes.length;
+      document.getElementById('kpi-jobs').textContent = state.jobs.length;
+      document.getElementById('kpi-queue').textContent = state.queue.length;
+      document.getElementById('kpi-drafts').textContent = pendingDrafts;
+
+      // Overview jobs
+      document.getElementById('overview-jobs').innerHTML = state.jobs.slice(0, 3).map(j => {
+        const m = scoreMatch(defResume, j.jd).score;
+        return `<div class="p-3 rounded-xl border border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-semibold text-sm text-slate-900 truncate">${esc(j.title)}</div>
+            <div class="text-xs text-slate-500">${esc(j.company)} · ${esc(j.mode)}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <span class="px-2 py-0.5 text-[11px] font-medium rounded-full ${m >= 60 ? 'bg-emerald-50 text-emerald-700' : 'bg-white border border-slate-200 text-slate-600'}">${m}%</span>
+            <button data-tailor-job="${j.id}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Tailor</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Overview activity
+      document.getElementById('overview-activity').innerHTML = state.activity.slice(0, 5).map(a =>
+        `<div class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 flex-shrink-0"></span><div><span class="text-slate-700">${esc(a.text)}</span> <span class="text-slate-400">· ${esc(a.time)}</span></div></div>`
+      ).join('');
+
+      // LinkedIn drafts & profile URL
+      const liInput = document.getElementById('li-profile-url');
+      if (liInput && !liInput.matches(':focus')) liInput.value = state.linkedinUrl || '';
+      const liSaved = document.getElementById('li-url-saved');
+      const liOpen = document.getElementById('li-open-link');
+      if (state.linkedinUrl) {
+        liSaved.classList.remove('hidden');
+        liSaved.textContent = `Saved locally: ${state.linkedinUrl}`;
+        document.getElementById('sidebar-li-pill').textContent = 'URL saved';
+        if (liOpen) { liOpen.href = state.linkedinUrl; liOpen.classList.remove('hidden'); }
+      } else {
+        liSaved.classList.add('hidden');
+        document.getElementById('sidebar-li-pill').textContent = 'Preview';
+        if (liOpen) liOpen.classList.add('hidden');
+      }
+
+      document.getElementById('drafts-list').innerHTML = state.drafts.map(d => `
+        <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-semibold text-sm text-slate-900">${esc(d.title)}</h3>
+              <span class="text-[11px] text-slate-400">${esc(d.createdAt)}</span>
+            </div>
+            <span class="px-2 py-0.5 text-[10px] font-medium rounded-full ${d.status === 'Approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${esc(d.status)}</span>
+          </div>
+          <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed">${esc(d.body)}</p>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            ${d.status !== 'Approved' ? `<button data-approve-draft="${d.id}" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium">Approve draft</button>` : ''}
+            <button data-delete-draft="${d.id}" class="ml-auto px-2.5 py-1 rounded-lg text-xs text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">No drafts yet.</p>';
+
+      // Jobs list
+      const q = (document.getElementById('job-search').value || '').toLowerCase();
+      const mode = document.getElementById('job-mode-filter').value;
+      const minMatch = parseInt(document.getElementById('job-match-filter').value || '0', 10);
+      const filteredJobs = state.jobs.filter(j => {
+        const m = scoreMatch(defResume, j.jd).score;
+        const okQ = !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.jd.toLowerCase().includes(q);
+        const okMode = mode === 'all' || j.mode === mode;
+        return okQ && okMode && m >= minMatch;
+      });
+      document.getElementById('jobs-list').innerHTML = filteredJobs.map(j => {
+        const m = scoreMatch(defResume, j.jd).score;
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-semibold text-slate-900">${esc(j.title)}</h3>
+              <span class="text-xs text-slate-500">· ${esc(j.company)}</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full ${m >= 60 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${m}% match</span>
+              <span class="px-2 py-0.5 text-[10px] rounded-full bg-slate-50 border border-slate-200 text-slate-500">${esc(j.source || 'Sample')}</span>
+            </div>
+            <div class="text-xs text-slate-500">${esc(j.mode)}${j.url ? ` · <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Apply link</a>` : ''}</div>
+            <p class="text-xs text-slate-600 leading-relaxed max-w-2xl">${esc(j.jd)}</p>
+          </div>
+          <div class="flex sm:flex-col gap-2 flex-shrink-0">
+            <button data-tailor-job="${j.id}" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium whitespace-nowrap">Tailor resume</button>
+            <button data-queue-job="${j.id}" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium whitespace-nowrap">Add to queue</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">No jobs match your filters.</div>';
+
+      // Resume Library
+      document.getElementById('resume-list').innerHTML = state.resumes.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-semibold text-slate-900">${esc(r.name)}</h3>
+              <span class="px-2 py-0.5 text-[10px] font-medium rounded-full ${r.tag === 'Tailored' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600'}">${esc(r.tag || 'Base')}</span>
+              ${r.isDefault ? '<span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-emerald-50 text-emerald-700">Default</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-500 mt-1">${esc(r.role)} · ${esc(r.updatedAt || 'Today')}</p>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-2">${esc(r.summary || 'No summary yet.')}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+            <button data-res-action="edit" data-id="${r.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium">Edit</button>
+            <button data-res-action="tailor" data-id="${r.id}" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium">Tailor</button>
+            ${!r.isDefault ? `<button data-res-action="default" data-id="${r.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs font-medium">Set default</button>` : ''}
+            <button data-res-action="delete" data-id="${r.id}" class="ml-auto px-2.5 py-1.5 rounded-lg text-rose-600 text-xs font-medium hover:bg-rose-50">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Tailor dropdowns
+      const rSel = document.getElementById('tailor-resume-select');
+      const prevR = rSel.value;
+      rSel.innerHTML = state.resumes.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+      if (state.resumes.some(r => r.id === prevR)) rSel.value = prevR;
+
+      const jSel = document.getElementById('tailor-job-select');
+      const prevJ = jSel.value;
+      jSel.innerHTML = `<option value="">-- Custom JD --</option>` + state.jobs.map(j => `<option value="${j.id}">${esc(j.title)} · ${esc(j.company)}</option>`).join('');
+      if (state.jobs.some(j => j.id === prevJ)) jSel.value = prevJ;
+
+      // Queue
+      document.getElementById('queue-list').innerHTML = state.queue.map(item => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-semibold text-sm text-slate-900">${esc(item.role)}</h3>
+              <span class="text-xs text-slate-500">${esc(item.company)}</span>
+              <span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-indigo-50 text-indigo-700">${esc(item.match)}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Resume: ${esc(item.resumeName)}${item.url ? ` · <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Open application</a>` : ''}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select data-q-status="${item.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-medium text-slate-700">
+              ${['Saved','Tailored','Ready to apply','Submitted'].map(s => `<option ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button data-q-del="${item.id}" class="px-2.5 py-1.5 rounded-lg text-xs text-rose-600 hover:bg-rose-50">Remove</button>
+          </div>
+        </div>
+      `).join('') || '<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">Your review queue is empty. Tailor a resume or add a role from Job pipeline.</div>';
+
+      // Activity
+      document.getElementById('activity-list').innerHTML = state.activity.map(a =>
+        `<div class="px-5 py-3.5 flex items-center justify-between gap-3 text-xs"><span class="text-slate-700">${esc(a.text)}</span><span class="text-slate-400 flex-shrink-0">${esc(a.time)}</span></div>`
+      ).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openEditor(id) {
+      const r = state.resumes.find(x => x.id === id);
+      if (!r) return;
+      editingResumeId = id;
+      document.getElementById('editor-heading').textContent = r.name;
+      document.getElementById('ed-name').value = r.name || '';
+      document.getElementById('ed-role').value = r.role || '';
+      document.getElementById('ed-fullname').value = r.fullname || '';
+      document.getElementById('ed-contact').value = r.contact || '';
+      document.getElementById('ed-summary').value = r.summary || '';
+      document.getElementById('ed-skills').value = r.skills || '';
+      document.getElementById('ed-bullets').value = (r.bullets || []).join('\n');
+      document.getElementById('ed-education').value = r.education || '';
+      const card = document.getElementById('resume-editor-card');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function runTailor() {
+      const res = state.resumes.find(r => r.id === document.getElementById('tailor-resume-select').value);
+      const jd = document.getElementById('tailor-jd').value.trim();
+      if (!res || !jd) return toast('Select a base resume and paste a job description.', 'warn');
+      const result = scoreMatch(res, jd);
+      document.getElementById('tailor-score').textContent = `${result.score}%`;
+      document.getElementById('tailor-score-bar').style.width = `${result.score}%`;
+      document.getElementById('tailor-score-label').textContent = result.score >= 70 ? 'Strong overlap' : result.score >= 40 ? 'Moderate match' : 'Needs keyword alignment';
+      document.getElementById('tailor-matched').innerHTML = result.matched.map(k => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${esc(k)}</span>`).join('') || 'None yet';
+      document.getElementById('tailor-missing').innerHTML = result.missing.map(k => `<button data-add-skill="${esc(k)}" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">+ ${esc(k)}</button>`).join('') || 'All matched!';
+      document.getElementById('tailor-out-summary').value = res.summary || '';
+      document.getElementById('tailor-out-skills').value = res.skills || '';
+      document.getElementById('tailor-out-bullets').value = (res.bullets || []).join('\n');
+      toast(`Match analyzed: ${result.score}% keyword overlap.`, 'success');
+    }
+
+    function saveTailored(alsoQueue) {
+      const base = state.resumes.find(r => r.id === document.getElementById('tailor-resume-select').value);
+      if (!base) return toast('Select a base resume first.', 'warn');
+      const role = document.getElementById('tailor-role').value.trim() || base.role;
+      const company = document.getElementById('tailor-company').value.trim() || 'Target Role';
+      const newRes = {
+        id: 'res_' + Date.now(),
+        name: `Tailored — ${role} (${company})`,
+        role,
+        fullname: base.fullname,
+        contact: base.contact,
+        summary: document.getElementById('tailor-out-summary').value.trim() || base.summary,
+        skills: document.getElementById('tailor-out-skills').value.trim() || base.skills,
+        bullets: document.getElementById('tailor-out-bullets').value.split('\n').map(s => s.trim()).filter(Boolean),
+        education: base.education,
+        updatedAt: 'Just now',
+        isDefault: false,
+        tag: 'Tailored'
+      };
+      state.resumes.unshift(newRes);
+      logActivity(`Tailored resume saved for ${role} at ${company}.`);
+      if (alsoQueue) {
+        const job = state.jobs.find(j => j.id === document.getElementById('tailor-job-select').value);
+        state.queue.unshift({
+          id: 'q_' + Date.now(), role, company, resumeName: newRes.name,
+          match: document.getElementById('tailor-score').textContent,
+          url: job ? job.url : '', status: 'Ready to apply'
+        });
+        logActivity(`Queued ${role} (${company}) for manual apply review.`);
+      }
+      saveState();
+      renderAll();
+      toast(alsoQueue ? 'Tailored & added to review queue.' : 'Tailored resume saved.', 'success');
+    }
+
+    // Event bindings
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('btn-top-li').addEventListener('click', () => switchTab('linkedin'));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+      switchTab(b.dataset.goto);
+      if (b.dataset.openAdd === 'true') document.getElementById('modal-add-resume').classList.remove('hidden');
+      if (b.dataset.createNew === 'true') document.getElementById('btn-new-blank-resume').click();
+    }));
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.closeModal).classList.add('hidden');
+    }));
+
+    document.getElementById('btn-add-my-resume').addEventListener('click', () => {
+      attachedFileName = '';
+      document.getElementById('add-res-name').value = '';
+      document.getElementById('add-res-role').value = '';
+      document.getElementById('add-res-text').value = '';
+      document.getElementById('add-res-file-label').textContent = 'Attach file (.pdf / .docx / .txt / .md)';
+      document.getElementById('modal-add-resume').classList.remove('hidden');
+    });
+
+    document.getElementById('add-res-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      attachedFileName = f.name;
+      document.getElementById('add-res-file-label').textContent = `Attached: ${f.name}`;
+      if (!document.getElementById('add-res-name').value.trim()) document.getElementById('add-res-name').value = f.name.replace(/\.[^/.]+$/, '');
+      if (/\.(txt|md)$/i.test(f.name)) {
+        const rd = new FileReader();
+        rd.onload = () => document.getElementById('add-res-text').value = String(rd.result || '');
+        rd.readAsText(f);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-submit-add-resume').addEventListener('click', () => {
+      const raw = document.getElementById('add-res-text').value.trim();
+      const name = document.getElementById('add-res-name').value.trim() || (attachedFileName ? attachedFileName.replace(/\.[^/.]+$/, '') : 'My Resume');
+      const role = document.getElementById('add-res-role').value.trim() || 'Target Role';
+      const setDef = document.getElementById('add-res-default').checked;
+      if (!raw && !attachedFileName) return toast('Paste your resume text or attach a file.', 'warn');
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      const skillLine = lines.find(l => /^skills\s*[:\-]/i.test(l));
+      const eduLine = lines.find(l => /^education\s*[:\-]/i.test(l));
+      const bullets = lines.filter(l => /^[-*•]/.test(l)).map(l => l.replace(/^[-*•]\s*/, ''));
+      const newRes = {
+        id: 'res_' + Date.now(), name, role,
+        fullname: lines[0] || 'Your Name',
+        contact: lines[1] || state.linkedinUrl || '',
+        summary: raw ? lines.filter(l => !/^[-*•]/.test(l) && l !== skillLine && l !== eduLine).slice(2, 5).join(' ') : `Attached file: ${attachedFileName}. Paste text here for tailoring.`,
+        skills: skillLine ? skillLine.replace(/^skills\s*[:\-]\s*/i, '') : '',
+        bullets: bullets.length ? bullets : lines.slice(5, 11),
+        education: eduLine ? eduLine.replace(/^education\s*[:\-]\s*/i, '') : '',
+        updatedAt: 'Just now', isDefault: setDef, tag: attachedFileName && !raw ? 'Uploaded' : 'Base'
+      };
+      if (setDef) state.resumes.forEach(r => r.isDefault = false);
+      state.resumes.unshift(newRes);
+      logActivity(`Added resume "${name}".`);
+      saveState();
+      document.getElementById('modal-add-resume').classList.add('hidden');
+      renderAll();
+      openEditor(newRes.id);
+      toast(`Added "${name}".`, 'success');
+    });
+
+    document.getElementById('btn-new-blank-resume').addEventListener('click', () => {
+      const r = { id: 'res_' + Date.now(), name: 'New Base Resume', role: 'Target Role', fullname: 'Your Name', contact: state.linkedinUrl || '', summary: '', skills: '', bullets: [], education: '', updatedAt: 'Just now', isDefault: state.resumes.length === 0, tag: 'Base' };
+      state.resumes.unshift(r);
+      saveState(); renderAll(); openEditor(r.id);
+    });
+
+    document.getElementById('resume-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-res-action]');
+      if (!btn) return;
+      const { resAction, id } = btn.dataset;
+      if (resAction === 'edit') openEditor(id);
+      else if (resAction === 'tailor') { switchTab('tailor'); document.getElementById('tailor-resume-select').value = id; }
+      else if (resAction === 'default') { state.resumes.forEach(r => r.isDefault = r.id === id); saveState(); renderAll(); toast('Default resume updated.', 'success'); }
+      else if (resAction === 'delete') { state.resumes = state.resumes.filter(r => r.id !== id); if (editingResumeId === id) document.getElementById('resume-editor-card').classList.add('hidden'); saveState(); renderAll(); toast('Resume removed.'); }
+    });
+
+    document.getElementById('btn-save-resume').addEventListener('click', () => {
+      const r = state.resumes.find(x => x.id === editingResumeId);
+      if (!r) return;
+      r.name = document.getElementById('ed-name').value.trim() || 'Untitled Resume';
+      r.role = document.getElementById('ed-role').value.trim();
+      r.fullname = document.getElementById('ed-fullname').value.trim();
+      r.contact = document.getElementById('ed-contact').value.trim();
+      r.summary = document.getElementById('ed-summary').value.trim();
+      r.skills = document.getElementById('ed-skills').value.trim();
+      r.bullets = document.getElementById('ed-bullets').value.split('\n').map(s => s.trim()).filter(Boolean);
+      r.education = document.getElementById('ed-education').value.trim();
+      r.updatedAt = 'Just now';
+      logActivity(`Updated resume "${r.name}".`);
+      saveState(); renderAll(); toast('Resume saved.', 'success');
+    });
+
+    document.getElementById('btn-close-editor').addEventListener('click', () => document.getElementById('resume-editor-card').classList.add('hidden'));
+    document.getElementById('btn-copy-resume').addEventListener('click', () => {
+      const text = [document.getElementById('ed-fullname').value, document.getElementById('ed-role').value, document.getElementById('ed-contact').value, '', 'SUMMARY', document.getElementById('ed-summary').value, '', 'SKILLS', document.getElementById('ed-skills').value, '', 'EXPERIENCE', document.getElementById('ed-bullets').value.split('\n').filter(Boolean).map(b => '• ' + b).join('\n'), '', 'EDUCATION', document.getElementById('ed-education').value].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Copied resume text.', 'success'));
+      else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied resume text.', 'success'); }
+    });
+    document.getElementById('btn-print-resume').addEventListener('click', () => {
+      const bullets = document.getElementById('ed-bullets').value.split('\n').map(b => b.trim()).filter(Boolean);
+      document.getElementById('print-sheet').innerHTML = `<h1 class="text-2xl font-bold">${esc(document.getElementById('ed-fullname').value)}</h1><p class="text-sm font-medium text-slate-700">${esc(document.getElementById('ed-role').value)}</p><p class="text-xs text-slate-500 pb-4 border-b border-slate-300">${esc(document.getElementById('ed-contact').value)}</p><h2 class="text-xs font-bold uppercase mt-4 mb-1">Summary</h2><p class="text-sm">${esc(document.getElementById('ed-summary').value)}</p><h2 class="text-xs font-bold uppercase mt-4 mb-1">Skills</h2><p class="text-sm">${esc(document.getElementById('ed-skills').value)}</p><h2 class="text-xs font-bold uppercase mt-4 mb-1">Experience</h2><ul class="list-disc pl-5 text-sm space-y-1">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h2 class="text-xs font-bold uppercase mt-4 mb-1">Education</h2><p class="text-sm">${esc(document.getElementById('ed-education').value)}</p>`;
+      window.print();
+    });
+
+    document.getElementById('btn-open-add-job').addEventListener('click', () => document.getElementById('modal-add-job').classList.remove('hidden'));
+    document.getElementById('btn-submit-add-job').addEventListener('click', () => {
+      const title = document.getElementById('new-job-title').value.trim();
+      const company = document.getElementById('new-job-company').value.trim();
+      const jd = document.getElementById('new-job-jd').value.trim();
+      if (!title || !company || !jd) return toast('Enter title, company, and job description.', 'warn');
+      state.jobs.unshift({ id: 'job_' + Date.now(), title, company, mode: document.getElementById('new-job-mode').value, url: document.getElementById('new-job-url').value.trim(), source: 'Added', jd });
+      logActivity(`Added job posting: ${title} at ${company}.`);
+      saveState(); document.getElementById('modal-add-job').classList.add('hidden'); renderAll(); toast('Job added to pipeline.', 'success');
+    });
+
+    ['job-search','job-mode-filter','job-match-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderAll));
+
+    document.body.addEventListener('click', (e) => {
+      const tj = e.target.closest('button[data-tailor-job]');
+      if (tj) {
+        const j = state.jobs.find(x => x.id === tj.dataset.tailorJob);
+        if (!j) return;
+        switchTab('tailor');
+        document.getElementById('tailor-job-select').value = j.id;
+        document.getElementById('tailor-role').value = j.title;
+        document.getElementById('tailor-company').value = j.company;
+        document.getElementById('tailor-jd').value = j.jd;
+        runTailor();
+      }
+      const qj = e.target.closest('button[data-queue-job]');
+      if (qj) {
+        const j = state.jobs.find(x => x.id === qj.dataset.queueJob);
+        const r = state.resumes.find(x => x.isDefault) || state.resumes[0];
+        if (!j || !r) return;
+        const m = scoreMatch(r, j.jd).score;
+        state.queue.unshift({ id: 'q_' + Date.now(), role: j.title, company: j.company, resumeName: r.name, match: `${m}%`, url: j.url || '', status: 'Saved' });
+        logActivity(`Queued ${j.title} at ${j.company}.`);
+        saveState(); renderAll(); toast('Added to review queue.', 'success');
+      }
+      const skillBtn = e.target.closest('button[data-add-skill]');
+      if (skillBtn) {
+        const s = skillBtn.dataset.addSkill;
+        const inp = document.getElementById('tailor-out-skills');
+        const list = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+        if (!list.map(x => x.toLowerCase()).includes(s.toLowerCase())) { list.push(s); inp.value = list.join(', '); skillBtn.classList.add('opacity-40'); toast(`Added "${s}" to skills.`); }
+      }
+      const appDr = e.target.closest('button[data-approve-draft]');
+      if (appDr) {
+        const d = state.drafts.find(x => x.id === appDr.dataset.approveDraft);
+        if (d) { d.status = 'Approved'; logActivity(`Approved LinkedIn draft "${d.title}".`); saveState(); renderAll(); toast('Draft marked ready.', 'success'); }
+      }
+      const delDr = e.target.closest('button[data-delete-draft]');
+      if (delDr) { state.drafts = state.drafts.filter(x => x.id !== delDr.dataset.deleteDraft); saveState(); renderAll(); }
+      const qDel = e.target.closest('button[data-q-del]');
+      if (qDel) { state.queue = state.queue.filter(x => x.id !== qDel.dataset.qDel); saveState(); renderAll(); }
+    });
+
+    document.getElementById('queue-list').addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-q-status]');
+      if (!sel) return;
+      const item = state.queue.find(x => x.id === sel.dataset.qStatus);
+      if (item) { item.status = sel.value; logActivity(`Marked ${item.role} (${item.company}) as ${sel.value}.`); saveState(); renderAll(); }
+    });
+
+    document.getElementById('tailor-job-select').addEventListener('change', (e) => {
+      const j = state.jobs.find(x => x.id === e.target.value);
+      if (!j) return;
+      document.getElementById('tailor-role').value = j.title;
+      document.getElementById('tailor-company').value = j.company;
+      document.getElementById('tailor-jd').value = j.jd;
+    });
+    document.getElementById('btn-run-tailor').addEventListener('click', runTailor);
+    document.getElementById('btn-save-tailored').addEventListener('click', () => saveTailored(false));
+    document.getElementById('btn-save-and-queue').addEventListener('click', () => saveTailored(true));
+
+    document.getElementById('btn-new-draft').addEventListener('click', () => document.getElementById('modal-add-draft').classList.remove('hidden'));
+    document.getElementById('btn-submit-add-draft').addEventListener('click', () => {
+      const title = document.getElementById('new-draft-title').value.trim() || 'Untitled Draft';
+      const body = document.getElementById('new-draft-body').value.trim();
+      if (!body) return toast('Write post text first.', 'warn');
+      state.drafts.unshift({ id: 'dr_' + Date.now(), title, body, status: 'Needs review', createdAt: 'Just now' });
+      logActivity(`Created LinkedIn draft "${title}".`);
+      saveState(); document.getElementById('modal-add-draft').classList.add('hidden'); renderAll(); toast('Draft saved.', 'success');
+    });
+
+    document.getElementById('btn-save-li-url').addEventListener('click', () => {
+      state.linkedinUrl = document.getElementById('li-profile-url').value.trim();
+      saveState(); renderAll(); toast('LinkedIn profile URL saved.', 'success');
+    });
+    document.getElementById('btn-apply-li-resume').addEventListener('click', () => {
+      const url = document.getElementById('li-profile-url').value.trim() || state.linkedinUrl;
+      const def = state.resumes.find(r => r.isDefault) || state.resumes[0];
+      if (!url || !def) return toast('Save a URL and resume first.', 'warn');
+      if (!String(def.contact || '').includes(url)) { def.contact = def.contact ? `${def.contact} · ${url}` : url; saveState(); renderAll(); }
+      toast(`LinkedIn URL added to "${def.name}".`, 'success');
+    });
+
+    document.getElementById('btn-export-all').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'adnan-linkedin-job-management-backup.json'; a.click(); URL.revokeObjectURL(url);
+      toast('Exported backup JSON.', 'success');
+    });
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      editingResumeId = null;
+      document.getElementById('resume-editor-card').classList.add('hidden');
+      saveState(); renderAll(); toast('Workspace reset.');
+    });
+
+    function buildLinkedInJobUrl() {
+      const kw = (document.getElementById('li-job-keywords').value || '').trim();
+      const loc = (document.getElementById('li-job-location').value || '').trim();
+      const wt = document.getElementById('li-job-wt').value;
+      const tpr = document.getElementById('li-job-tpr').value;
+      const easy = document.getElementById('li-job-easy').checked;
+      const params = new URLSearchParams();
+      if (kw) params.set('keywords', kw);
+      if (loc) params.set('location', loc);
+      if (wt) params.set('f_WT', wt);
+      if (tpr) params.set('f_TPR', tpr);
+      if (easy) params.set('f_AL', 'true');
+      const url = `https://www.linkedin.com/jobs/search/?${params.toString()}`;
+      document.getElementById('btn-li-open-search').href = url;
+      return url;
+    }
+
+    ['li-job-keywords','li-job-location','li-job-wt','li-job-tpr','li-job-easy'].forEach(id => {
+      document.getElementById(id).addEventListener('input', buildLinkedInJobUrl);
+      document.getElementById(id).addEventListener('change', buildLinkedInJobUrl);
+    });
+
+    document.getElementById('btn-li-copy-url').addEventListener('click', () => {
+      const url = buildLinkedInJobUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast('LinkedIn search link copied.', 'success')).catch(() => {
+          const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('LinkedIn search link copied.', 'success');
+        });
+      } else {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('LinkedIn search link copied.', 'success');
+      }
+    });
+
+    buildLinkedInJobUrl();
+    switchTab('overview');
+  </script>
+</body>
+</html>
