@@ -180,10 +180,16 @@
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">LinkedIn account & studio</h1>
           <p class="text-sm text-slate-500 mt-1">Draft posts, track your checklist, and configure your LinkedIn profile link & OAuth setup.</p>
         </div>
-        <span id="li-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          Not connected (OAuth required for live sync)
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="li-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Not connected
+          </span>
+          <a id="btn-li-oauth-connect" href="/api/auth/linkedin" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-medium">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+            <span>Connect LinkedIn</span>
+          </a>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -747,7 +753,7 @@
           </div>
           <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed">${esc(d.body)}</p>
           <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-            ${d.status !== 'Approved' ? `<button data-approve-draft="${d.id}" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium">Approve draft</button>` : ''}
+            ${d.status !== 'Approved' ? `<button data-approve-draft="${d.id}" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium">Approve draft</button>` : `<button data-publish-draft="${d.id}" class="px-3 py-1 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-medium">Publish to LinkedIn</button>`}
             <button data-delete-draft="${d.id}" class="ml-auto px-2.5 py-1 rounded-lg text-xs text-rose-600 hover:bg-rose-50">Delete</button>
           </div>
         </div>
@@ -1068,6 +1074,34 @@
         const d = state.drafts.find(x => x.id === appDr.dataset.approveDraft);
         if (d) { d.status = 'Approved'; logActivity(`Approved LinkedIn draft "${d.title}".`); saveState(); renderAll(); toast('Draft marked ready.', 'success'); }
       }
+      const pubDr = e.target.closest('button[data-publish-draft]');
+      if (pubDr) {
+        const d = state.drafts.find(x => x.id === pubDr.dataset.publishDraft);
+        if (d) {
+          pubDr.disabled = true;
+          pubDr.textContent = 'Publishing...';
+          fetch('/api/linkedin/post', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: d.body })
+          }).then(async r => {
+            const data = await r.json().catch(() => ({}));
+            if (r.ok && data.ok) {
+              d.status = 'Published';
+              logActivity(`Published "${d.title}" to LinkedIn.`);
+              saveState(); renderAll(); toast('Published to LinkedIn!', 'success');
+            } else {
+              pubDr.disabled = false;
+              pubDr.textContent = 'Publish to LinkedIn';
+              toast(data.error || 'Connect LinkedIn first (requires deployed Vercel OAuth).', 'warn');
+            }
+          }).catch(() => {
+            pubDr.disabled = false;
+            pubDr.textContent = 'Publish to LinkedIn';
+            toast('Live publishing works on your deployed Vercel site after connecting LinkedIn.', 'warn');
+          });
+        }
+      }
       const delDr = e.target.closest('button[data-delete-draft]');
       if (delDr) { state.drafts = state.drafts.filter(x => x.id !== delDr.dataset.deleteDraft); saveState(); renderAll(); }
       const qDel = e.target.closest('button[data-q-del]');
@@ -1161,7 +1195,33 @@
     });
 
     buildLinkedInJobUrl();
-    switchTab('overview');
+    (function checkLinkedInCallback() {
+      try {
+        const q = new URLSearchParams(window.location.search);
+        const li = q.get('linkedin');
+        if (li === 'connected') {
+          state.linkedinConnected = true;
+          saveState();
+          toast('Live LinkedIn account connected!', 'success');
+        } else if (li && li !== 'connected') {
+          toast('LinkedIn connection failed (' + li + '). Check your Redirect URI & Vercel env vars.', 'warn');
+        }
+        if (state.linkedinConnected) {
+          const badge = document.getElementById('li-status-badge');
+          if (badge) {
+            badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Connected live';
+          }
+          const btn = document.getElementById('btn-li-oauth-connect');
+          if (btn) btn.querySelector('span').textContent = 'Reconnect LinkedIn';
+          const topDot = document.getElementById('top-status-dot');
+          if (topDot) topDot.className = 'w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0';
+          const topText = document.getElementById('top-status-text');
+          if (topText) topText.textContent = 'Live LinkedIn connected via OAuth 2.0 — approved drafts can publish directly.';
+        }
+      } catch (e) {}
+    })();
+    switchTab(new URLSearchParams(window.location.search).get('linkedin') ? 'linkedin' : 'overview');
   </script>
 </body>
 </html>
