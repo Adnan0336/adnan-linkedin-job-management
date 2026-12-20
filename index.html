@@ -242,9 +242,14 @@
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">Job pipeline</h1>
           <p class="text-sm text-slate-500 mt-1">Search sample listings or add any real job posting you find to score and tailor your resume against it.</p>
         </div>
-        <button id="btn-open-add-job" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white">
-          <i data-lucide="plus" class="w-4 h-4"></i> Add job posting
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-fetch-live-jobs" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Fetch live jobs
+          </button>
+          <button id="btn-open-add-job" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add job posting
+          </button>
+        </div>
       </div>
 
       <!-- LinkedIn Job Finder Card -->
@@ -1191,6 +1196,34 @@
         });
       } else {
         const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('LinkedIn search link copied.', 'success');
+      }
+    });
+
+    document.getElementById('btn-fetch-live-jobs').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const kw = (document.getElementById('li-job-keywords').value || 'cybersecurity').trim();
+      btn.disabled = true;
+      btn.innerHTML = '<span>Fetching...</span>';
+      try {
+        const res = await fetch(`/api/jobs?q=${encodeURIComponent(kw)}`);
+        const data = await res.json();
+        if (data.jobs && data.jobs.length) {
+          const existingIds = new Set(state.jobs.map(j => j.id));
+          const added = data.jobs.filter(j => !existingIds.has(j.id));
+          state.jobs = [...added, ...state.jobs];
+          logActivity(`Fetched ${added.length} live jobs for "${kw}".`);
+          saveState();
+          renderAll();
+          toast(`Added ${added.length} live jobs!`, 'success');
+        } else {
+          toast('No live jobs matched that keyword right now.', 'warn');
+        }
+      } catch (err) {
+        toast('Could not fetch live jobs—make sure api/jobs.js is deployed on Vercel.', 'warn');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4"></i> Fetch live jobs';
+        if (window.lucide) lucide.createIcons();
       }
     });
 
